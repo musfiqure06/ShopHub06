@@ -1,1 +1,240 @@
-# ShopHub - Production-Ready E-commerce Platform\n\nA complete, full-featured e-commerce application built with React, TypeScript, and modern web technologies.\n\n## 🚀 Features\n\n### User Features\n- ✅ User Registration & Login (Email/Password + Google OAuth ready)\n- ✅ Product Browsing with Categories\n- ✅ Advanced Search & Filters\n- ✅ Product Details Page\n- ✅ Shopping Cart (persistent)\n- ✅ Wishlist Management\n- ✅ Multi-step Checkout\n- ✅ Order Tracking\n- ✅ User Profile Management\n- ✅ Order History\n\n### Admin Panel\n- ✅ Secure Admin Dashboard\n- ✅ Product Management (CRUD)\n- ✅ Category Management\n- ✅ Order Management\n- ✅ User Management\n- ✅ Sales Analytics & Charts\n- ✅ Stock Control\n- ✅ Real-time Statistics\n\n### Payment System\n- ✅ Stripe Integration (ready)\n- ✅ Cash on Delivery\n- ✅ Payment Verification\n- ✅ Order Confirmation\n\n### Cart & Order System\n- ✅ Persistent Cart (localStorage)\n- ✅ Quantity Updates\n- ✅ Coupon/Discount Support\n- ✅ Invoice Generation\n\n### Marketing & Tracking\n- ✅ Facebook Pixel Setup\n- ✅ Google Tag Manager Integration\n- ✅ Event Tracking\n\n### Security\n- ✅ JWT Authentication (simulated)\n- ✅ Role-based Access Control\n- ✅ Input Validation\n- ✅ Protected Routes\n\n## 🛠️ Tech Stack\n\n- **Frontend**: React 19, TypeScript, Vite\n- **Styling**: Tailwind CSS 4\n- **Routing**: React Router DOM 7\n- **Animations**: Framer Motion\n- **Icons**: Lucide React\n- **Charts**: Recharts\n- **State Management**: React Context API\n- **Storage**: LocalStorage (production would use MongoDB)\n\n## 📁 Project Structure\n\n```\nsrc/\n├── components/\n│   ├── admin/           # Admin-specific components\n│   ├── cart/            # Shopping cart components\n│   ├── checkout/        # Checkout flow components\n│   ├── layout/          # Header, Footer\n│   ├── products/        # Product-related components\n│   ├── ui/              # Reusable UI components\n│   └── ProtectedRoute.tsx\n├── contexts/             # React Context providers\n│   ├── AuthContext.tsx\n│   ├── CartContext.tsx\n│   ├── WishlistContext.tsx\n│   └── NotificationContext.tsx\n├── lib/\n│   ├── types.ts         # TypeScript type definitions\n│   ├── utils.ts         # Utility functions\n│   ├── storage.ts       # Data persistence layer\n│   └── mockData.ts      # Sample data\n├── pages/\n│   ├── admin/           # Admin pages\n│   ├── Home.tsx\n│   ├── Shop.tsx\n│   ├── ProductDetail.tsx\n│   ├── Cart.tsx\n│   ├── Checkout.tsx\n│   ├── Login.tsx\n│   └── ...\n├── App.tsx\n├── main.tsx\n└── index.css\n```\n\n## 🚦 Getting Started\n\n### Prerequisites\n- Node.js 18+\n- npm or yarn\n\n### Installation\n\n```bash\n# Clone the repository\ngit clone <repository-url>\ncd shophub\n\n# Install dependencies\nnpm install\n\n# Start development server\nnpm run dev\n```\n\n### Demo Credentials\n\n**User Account:**\n- Email: `user@shop.com`\n- Password: `user123`\n\n**Admin Account:**\n- Email: `admin@shop.com`\n- Password: `admin123`\n\n### Available Coupons\n- `SAVE10` - 10% off (min. $50)\n- `FLAT20` - $20 off (min. $100)\n- `WELCOME15` - 15% off (first order)\n\n## 🔧 Configuration\n\n### Environment Variables\n\nCreate a `.env` file in the root directory:\n\n```env\n# API Configuration\nVITE_API_URL=http://localhost:5000/api\n\n# Stripe Configuration\nVITE_STRIPE_PUBLISHABLE_KEY=pk_test_xxxxx\n\n# Google OAuth\nVITE_GOOGLE_CLIENT_ID=xxxxx.apps.googleusercontent.com\n\n# Facebook Pixel\nVITE_FACEBOOK_PIXEL_ID=xxxxx\n\n# Google Analytics\nVITE_GA_MEASUREMENT_ID=G-xxxxx\n```\n\n## 📦 Building for Production\n\n```bash\nnpm run build\n```\n\nThe optimized build will be in the `dist` directory.\n\n## 🚀 Deployment\n\n### Vercel\n\n```bash\nnpm install -g vercel\nvercel\n```\n\n### Railway\n\n1. Connect your GitHub repository\n2. Configure build settings\n3. Deploy\n\n## 🔐 Security Notes\n\n- In production, replace localStorage with a real backend API\n- Use environment variables for sensitive data\n- Implement proper JWT validation on the server\n- Enable HTTPS\n- Set up CORS properly\n- Implement rate limiting\n\n## 📊 API Documentation\n\n### Authentication Endpoints\n\n```typescript\nPOST /api/auth/register     - Register new user\nPOST /api/auth/login        - Login user\nPOST /api/auth/google       - Google OAuth\nGET  /api/auth/me           - Get current user\nPOST /api/auth/logout       - Logout user\n```\n\n### Product Endpoints\n\n```typescript\nGET    /api/products          - Get all products\nGET    /api/products/:id      - Get single product\nPOST   /api/products          - Create product (admin)\nPUT    /api/products/:id      - Update product (admin)\nDELETE /api/products/:id      - Delete product (admin)\n```\n\n### Cart Endpoints\n\n```typescript\nGET    /api/cart              - Get user cart\nPOST   /api/cart/items        - Add item to cart\nPUT    /api/cart/items/:id    - Update cart item\nDELETE /api/cart/items/:id    - Remove cart item\nPOST   /api/cart/coupon       - Apply coupon\n```\n\n### Order Endpoints\n\n```typescript\nGET    /api/orders           - Get user orders\nGET    /api/orders/:id       - Get single order\nPOST   /api/orders           - Create order\nPUT    /api/orders/:id/status - Update order status (admin)\n```\n\n## 🎨 Customization\n\n### Changing Colors\n\nEdit `tailwind.config.js` or use CSS variables in `index.css`.\n\n### Adding New Pages\n\n1. Create the page component in `src/pages/`\n2. Add the route in `src/App.tsx`\n3. Update navigation in `src/components/layout/Header.tsx`\n\n## 📱 Responsive Design\n\n- Mobile-first approach\n- Breakpoints: sm (640px), md (768px), lg (1024px), xl (1280px)\n- Touch-friendly interface\n\n## 🌐 Browser Support\n\n- Chrome (last 2 versions)\n- Firefox (last 2 versions)\n- Safari (last 2 versions)\n- Edge (last 2 versions)\n\n## 📄 License\n\nMIT License - feel free to use this project for personal or commercial purposes.\n\n## 🤝 Contributing\n\nContributions are welcome! Please follow these steps:\n\n1. Fork the repository\n2. Create a feature branch\n3. Commit your changes\n4. Push to the branch\n5. Open a Pull Request\n\n## 📞 Support\n\nFor support, email support@shophub.com or open an issue on GitHub.\n\n## 🙏 Acknowledgments\n\n- Built with [React](https://reactjs.org/)\n- Styled with [Tailwind CSS](https://tailwindcss.com/)\n- Icons by [Lucide](https://lucide.dev/)\n- Charts by [Recharts](https://recharts.org/)\n\n---\n\nMade with ❤️ by ShopHub Team\n
+🛍️ ShopHub — Modern Full-Stack E-commerce Platform
+
+A production-ready, scalable, and feature-rich e-commerce platform built with React, TypeScript, Vite, and modern web technologies. Designed for performance, security, and real-world usability.
+
+🚀 Live Demo: (Add your link here)
+📦 Repository: (Add repo link)
+
+✨ Highlights
+
+⚡ Fast & modern UI (React 19 + Vite)
+
+🛒 Full shopping experience (Cart, Wishlist, Checkout)
+
+🔐 Secure authentication & role-based access
+
+📊 Admin dashboard with analytics
+
+💳 Payment integration ready (Stripe + COD)
+
+📱 Fully responsive & mobile-friendly
+
+🎨 Clean, scalable, production-ready architecture
+
+🧑‍💻 User Features
+
+🔐 User Registration & Login
+
+🔎 Product Search, Filters & Categories
+
+📄 Product Details Page
+
+🛒 Persistent Shopping Cart
+
+❤️ Wishlist System
+
+🧾 Multi-Step Checkout
+
+📦 Order Tracking
+
+👤 Profile & Account Management
+
+📜 Order History
+
+🛠️ Admin Dashboard Features
+
+🧑‍💼 Secure Admin Panel
+
+📦 Product CRUD Management
+
+🗂️ Category Management
+
+📊 Sales Analytics & Charts
+
+📬 Order Management
+
+👥 User Management
+
+📈 Real-Time Stats
+
+📉 Stock & Inventory Control
+
+💳 Payment & Order System
+
+💳 Stripe Integration (Ready)
+
+🚚 Cash on Delivery
+
+🧾 Invoice Generation
+
+🎟️ Coupon & Discount Support
+
+✅ Payment Verification
+
+📩 Order Confirmation
+
+📣 Marketing & Tracking
+
+📌 Facebook Pixel
+
+📊 Google Tag Manager
+
+📈 Event Tracking
+
+📉 Conversion Monitoring
+
+🔐 Security Features
+
+🔑 JWT Authentication (Simulated)
+
+🛡️ Role-Based Access Control
+
+🚧 Protected Routes
+
+🧪 Input Validation
+
+🔒 Secure Environment Variables
+
+🧱 Tech Stack
+Category	Tech
+Frontend	React 19, TypeScript
+Bundler	Vite
+Styling	Tailwind CSS 4
+Routing	React Router DOM 7
+Animations	Framer Motion
+Icons	Lucide React
+Charts	Recharts
+State	React Context API
+Storage	LocalStorage (MongoDB ready)
+📁 Project Structure
+src/
+├── components/
+│   ├── admin/
+│   ├── cart/
+│   ├── checkout/
+│   ├── layout/
+│   ├── products/
+│   └── ui/
+├── contexts/
+├── lib/
+├── pages/
+├── App.tsx
+├── main.tsx
+└── index.css
+
+🚀 Getting Started
+📌 Prerequisites
+
+Node.js 18+
+
+npm or yarn
+
+📥 Installation
+git clone <repository-url>
+cd shophub
+npm install
+npm run dev
+
+🔑 Demo Credentials
+👤 User
+Email: user@shop.com
+Password: user123
+
+🛡️ Admin
+Email: admin@shop.com
+Password: admin123
+
+🎟️ Available Coupons
+Code	Discount
+SAVE10	10% off
+FLAT20	$20 off
+WELCOME15	15% off
+⚙️ Environment Setup
+
+Create .env in root:
+
+VITE_API_URL=http://localhost:5000/api
+VITE_STRIPE_PUBLISHABLE_KEY=pk_test_xxxxx
+VITE_GOOGLE_CLIENT_ID=xxxxx.apps.googleusercontent.com
+VITE_FACEBOOK_PIXEL_ID=xxxxx
+VITE_GA_MEASUREMENT_ID=G-xxxxx
+
+🏗️ Build for Production
+npm run build
+
+
+Output will appear in dist/.
+
+🌍 Deployment Options
+▲ Vercel
+npm install -g vercel
+vercel
+
+🚄 Railway
+
+Connect GitHub
+
+Configure build
+
+Deploy
+
+📡 API Endpoints Overview
+Auth
+POST /api/auth/register
+POST /api/auth/login
+GET  /api/auth/me
+POST /api/auth/logout
+
+Products
+GET /api/products
+POST /api/products (Admin)
+
+Orders
+GET /api/orders
+POST /api/orders
+
+🎨 Customization Guide
+
+🎨 Edit Tailwind colors in tailwind.config.js
+
+📄 Add pages in src/pages/
+
+🧭 Add routes in App.tsx
+
+📱 Responsive Design
+
+Mobile-first
+
+Tablet & Desktop optimized
+
+Touch-friendly UI
+
+📜 License
+
+MIT License — Free for personal & commercial use.
+
+🤝 Contributing
+
+Fork repo
+
+Create a branch
+
+Commit changes
+
+Push
+
+Open PR
+
+🙏 Credits
+
+React
+
+Tailwind CSS
+
+Lucide Icons
+
+Recharts
+
+❤️ Built With Passion by Musfiqure Rahman
+
+If you like this project, ⭐ star it — it motivates future updates!
